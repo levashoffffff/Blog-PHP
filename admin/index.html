@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Admin Dashboard | The Curator</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <!--<style>
+        /* Shared Style CSS (Custom CSS for Layout and Components) */
+        :root {
+            --primary-blue: #0057cd;
+            --sidebar-bg: #f8f9fa;
+            --surface-bg: #f7f9ff;
+            --text-on-surface: #181c20;
+            --text-muted: #5b646b;
+            --sidebar-width: 260px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface-bg);
+            color: var(--text-on-surface);
+            min-height: 100vh;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        /* Navigation Drawer */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid #dee2e6;
+            z-index: 1050;
+            padding-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #e0e3e8;
+            margin-bottom: 0.75rem;
+        }
+
+        .sidebar-brand {
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .nav-drawer .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            margin: 0.125rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: all 0.15s ease-in-out;
+        }
+
+        .nav-drawer .nav-link:hover {
+            background-color: #e9ecef;
+            color: var(--text-on-surface);
+        }
+
+        .nav-drawer .nav-link.active {
+            background-color: #e7f1ff;
+            color: var(--primary-blue);
+        }
+
+        .sidebar-divider {
+            margin: 1rem 0;
+            border-top: 1px solid #dee2e6;
+        }
+
+        /* Top App Bar */
+        .top-app-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: var(--sidebar-width);
+            z-index: 1040;
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #f1f3f5;
+            padding: 0.75rem 1.5rem;
+        }
+
+        .top-app-bar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.025em;
+            color: #181c20;
+            text-decoration: none;
+        }
+
+        /* Main Content */
+        main {
+            margin-left: var(--sidebar-width);
+            padding-top: 5rem;
+            padding-bottom: 3rem;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+            transition: transform 0.2s;
+            padding: 1.5rem;
+            background: white;
+        }
+
+        .stat-card:hover {
+            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .badge-stat {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.5rem;
+            border-radius: 50rem;
+        }
+
+        /* Table Styling */
+        .card-table-wrapper {
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table thead th {
+            background-color: #f8f9fa;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: #6c757d;
+            border: none;
+            padding: 1rem 1.5rem;
+        }
+
+        .table td {
+            vertical-align: middle;
+            padding: 1rem 1.5rem;
+            border-color: #f1f3f5;
+        }
+
+        .article-thumb {
+            width: 40px;
+            height: 40px;
+            border-radius: 0.5rem;
+            object-fit: cover;
+            margin-right: 1rem;
+        }
+
+        /* Footer */
+        .footer {
+            margin-left: var(--sidebar-width);
+            background: white;
+            border-top: 1px solid #f1f3f5;
+            padding: 3rem 0;
+        }
+
+        /* Floating Action Button */
+        .fab {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1060;
+            transition: transform 0.2s;
+        }
+
+        .fab:hover {
+            transform: scale(1.05);
+            background-color: #004bb1;
+        }
+
+        /* Utility widgets */
+        .widget-box {
+            background: #f1f4f9;
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-top: 6px;
+        }
+
+        @media (max-width: 991.98px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .top-app-bar,
+            main,
+            .footer {
+                margin-left: 0;
+            }
+        }
+    </style>-->
+</head>
+
+<body>
+    <!-- Navigation Drawer -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img alt="Admin User Profile" class="profile-img"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlWBu5WCr46EflSwiYO5niBQ85pfuS5R2ajWY1Okl6q4vtP0Krgc4vmDTYl-b-tEsk58TXPRAEZbEd0lfYM_eMugiiwSYP0P_I6a-BEAPkr71VGnhzqT15u7HC2RsOD_VX0h22Hj00TmnMW7PuOpgmRuqvoTpRPTmHwjmQQC1vm2_HiDSNIir4pxy2IOjJMfvClklo_CDhMgTj6k_PD-sGq6cjLgKHze-tDc5_UAnUpEW7xonbs1iKYJgsce3V-jvIow1enZ-G1Dhg" />
+            <h2 class="sidebar-brand">Admin Panel</h2>
+            <p class="sidebar-subtitle">Editorial Director</p>
+        </div>
+        <nav class="nav-drawer">
+            <a class="nav-link active" href="#">
+                <span class="material-symbols-outlined me-3">dashboard</span>
+                Dashboard
+            </a>
+            <a class="nav-link" href="#">
+                <span class="material-symbols-outlined me-3">article</span>
+                Articles
+            </a>
+            <a class="nav-link" href="#">
+                <span class="material-symbols-outlined me-3">group</span>
+                Users
+            </a>
+            <a class="nav-link" href="#">
+                <span class="material-symbols-outlined me-3">analytics</span>
+                Analytics
+            </a>
+            <div class="sidebar-divider"></div>
+            <a class="nav-link" href="#">
+                <span class="material-symbols-outlined me-3">settings</span>
+                Settings
+            </a>
+        </nav>
+    </aside>
+    <!-- Top App Bar -->
+    <header class="top-app-bar">
+        <div class="top-app-bar-content">
+            <div class="d-flex align-items-center gap-3">
+                <span class="material-symbols-outlined cursor-pointer" style="color: #495057;">menu</span>
+                <a class="brand-logo" href="#">The Curator</a>
+            </div>
+            <div class="d-flex align-items-center gap-4">
+                <div class="d-none d-md-flex align-items-center gap-4">
+                    <a class="text-primary fw-semibold text-decoration-none" href="#">Overview</a>
+                    <a class="text-secondary text-decoration-none" href="#">Reports</a>
+                </div>
+                <span class="material-symbols-outlined text-primary" style="cursor: pointer;">search</span>
+            </div>
+        </div>
+    </header>
+    <!-- Main Content -->
+    <main>
+        <div class="content-container">
+            <!-- Header Section -->
+            <div class="mb-5">
+                <h1 class="display-6 fw-bold mb-2">Editorial Overview</h1>
+                <p class="text-muted fs-5">Welcome back. Here is what is happening with your content today.</p>
+            </div>
+            <!-- Statistics Grid -->
+            <div class="row g-4 mb-5">
+                <div class="col-12 col-md-4">
+                    <div class="stat-card h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="stat-icon-box" style="background-color: #e7f1ff; color: #0057cd;">
+                                <span class="material-symbols-outlined">article</span>
+                            </div>
+                            <span class="badge-stat text-success bg-success-subtle">+12%</span>
+                        </div>
+                        <h3 class="h6 text-secondary mb-1">Total Articles</h3>
+                        <p class="h2 fw-bold mb-0">1,284</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="stat-card h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="stat-icon-box" style="background-color: #fff4e5; color: #a63b00;">
+                                <span class="material-symbols-outlined">chat_bubble</span>
+                            </div>
+                            <span class="badge-stat text-success bg-success-subtle">+5.4%</span>
+                        </div>
+                        <h3 class="h6 text-secondary mb-1">New Comments</h3>
+                        <p class="h2 fw-bold mb-0">842</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="stat-card h-100">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div class="stat-icon-box" style="background-color: #f1f3f5; color: #575f67;">
+                                <span class="material-symbols-outlined">group</span>
+                            </div>
+                            <span class="badge-stat text-secondary bg-secondary-subtle">Stable</span>
+                        </div>
+                        <h3 class="h6 text-secondary mb-1">Active Users</h3>
+                        <p class="h2 fw-bold mb-0">12,402</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Recent Articles Table -->
+            <div class="card-table-wrapper mb-5">
+                <div class="px-4 py-3 border-bottom d-flex justify-content-between align-items-center bg-white">
+                    <h2 class="h6 fw-bold mb-0">Recent Articles</h2>
+                    <a class="btn btn-link btn-sm text-primary fw-bold text-decoration-none p-0" href="#">View All
+                        Articles</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img alt="Article Thumbnail" class="article-thumb"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQFx2aoYbwt2tH_0Qm0kz-Vowr-naJvJ_f3XLLJU6uDm-CQeKjEOCyGkoCU_6cuXT8AbYJbikrbNiajXYbwnNPr1er9QDH3Lj7nWjiHAANQbwmwZIE0KAg7S5aezlMWK3bfRNKx_F4iS_RB-lHXAw95lOAOIV4KVauOLGLMhrURi1p4KfN0nUm0dYIpT36f2lhln4QT7BvRg2n30ZASOoYG39-yK6VXj4ygOF_eY851BB9MLeNvP3m0jBMwPMJcZ-K8T27u8l1nJ7K" />
+                                        <span class="fw-bold">Modernist Volumes in Urban Contexts</span>
+                                    </div>
+                                </td>
+                                <td><span class="text-secondary small">Architecture</span></td>
+                                <td><span
+                                        class="badge bg-success-subtle text-success border-0 px-2 py-1">Published</span>
+                                </td>
+                                <td class="text-secondary small">Oct 24, 2023</td>
+                                <td class="text-end">
+                                    <button class="btn btn-link text-secondary p-1"><span
+                                            class="material-symbols-outlined fs-5">edit</span></button>
+                                    <button class="btn btn-link text-danger p-1"><span
+                                            class="material-symbols-outlined fs-5">delete</span></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img alt="Article Thumbnail" class="article-thumb"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRGuNanwzKaoTp1vqI5P19aipT5rOjiSbRTg9TXcnKYfC2dZOJL_yWks6l79geVcS6hGgTW-lz__fpj-ZDS6pgbFkXSLYSK8JPHxybPtxv4rWga8usI-7cMUZB9FcujHQJb_NzyUuNdIf6r5FjNbFTojoWHS9CgTFO-p5Yow4njvu_jXB9tNQ0in8o5ZRdoLD_Ar05OI0WyubQonIVrrW0PlWPs7ICHaqSumy1Zf8ui6-t3fk3wAnkEcO7BTvrahfMCmozBH0e202P" />
+                                        <span class="fw-bold">The Ethical Curation of Digital Spaces</span>
+                                    </div>
+                                </td>
+                                <td><span class="text-secondary small">Editorial</span></td>
+                                <td><span class="badge bg-primary-subtle text-primary border-0 px-2 py-1">Draft</span>
+                                </td>
+                                <td class="text-secondary small">Oct 22, 2023</td>
+                                <td class="text-end">
+                                    <button class="btn btn-link text-secondary p-1"><span
+                                            class="material-symbols-outlined fs-5">edit</span></button>
+                                    <button class="btn btn-link text-danger p-1"><span
+                                            class="material-symbols-outlined fs-5">delete</span></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img alt="Article Thumbnail" class="article-thumb"
+                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBiqON4E5zYCZN2z1CheL95N4pDHXDRxIl0jzAvqEDHmDlzPUwbtSiQ3EgRahsqB3v9V1jkSDjBB_U7kNmLCGLwKHL1yeO_M7WbJxNXiRgw43nhwv61ysMRbhhEjXgPpIeAdFin0ss-XPG-qZywvfy5sOeNGuSON9QSo6CIR8tO4h6fZeCLWrbJmAm2CmImu1bA9vR5TGvYm9qSFT-2s0YkBQcaUsE3jZVb3qxC2omlbq91DR9BYH3qX2EzCdZlO4k3X_ys_wENTfWg" />
+                                        <span class="fw-bold">Minimalism as a Visual Strategy</span>
+                                    </div>
+                                </td>
+                                <td><span class="text-secondary small">Design</span></td>
+                                <td><span
+                                        class="badge bg-success-subtle text-success border-0 px-2 py-1">Published</span>
+                                </td>
+                                <td class="text-secondary small">Oct 20, 2023</td>
+                                <td class="text-end">
+                                    <button class="btn btn-link text-secondary p-1"><span
+                                            class="material-symbols-outlined fs-5">edit</span></button>
+                                    <button class="btn btn-link text-danger p-1"><span
+                                            class="material-symbols-outlined fs-5">delete</span></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Utility Widgets Grid -->
+            <div class="row g-4">
+                <div class="col-12 col-md-6">
+                    <div class="widget-box">
+                        <h3 class="h5 fw-bold mb-4">Quick Draft</h3>
+                        <div class="d-grid gap-3">
+                            <input class="form-control border-0 py-2 shadow-none" placeholder="Article Title"
+                                type="text" />
+                            <textarea class="form-control border-0 py-2 shadow-none" placeholder="What's on your mind?"
+                                rows="4"></textarea>
+                            <div>
+                                <button class="btn btn-primary px-4 py-2 border-0 fw-bold"
+                                    style="background: linear-gradient(to right, #0057cd, #0d6efd);">Save as
+                                    Draft</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="card h-100 border-0 p-4 rounded-4 shadow-sm">
+                        <h3 class="h5 fw-bold mb-4">System Status</h3>
+                        <div class="d-flex flex-column gap-4">
+                            <div class="d-flex gap-3">
+                                <span class="status-indicator bg-success"></span>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Database Connected</p>
+                                    <p class="mb-0 text-secondary x-small" style="font-size: 0.75rem;">Primary node
+                                        active and healthy</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <span class="status-indicator bg-success"></span>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Image CDN Status</p>
+                                    <p class="mb-0 text-secondary x-small" style="font-size: 0.75rem;">Global
+                                        performance optimal</p>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-3">
+                                <span class="status-indicator bg-warning"></span>
+                                <div>
+                                    <p class="mb-0 fw-bold small">Scheduled Tasks</p>
+                                    <p class="mb-0 text-secondary x-small" style="font-size: 0.75rem;">3 backups pending
+                                        verification</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="content-container">
+            <div class="row align-items-center text-center text-md-start">
+                <div class="col-md-6 mb-3 mb-md-0">
+                    <p class="mb-0 small text-secondary">© 2024 The Digital Curator. Built for Architectural Volume.</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex flex-wrap justify-content-center justify-content-md-end gap-4">
+                        <a class="text-secondary text-decoration-none small opacity-75" href="#">Privacy Policy</a>
+                        <a class="text-secondary text-decoration-none small opacity-75" href="#">Terms of Service</a>
+                        <a class="text-secondary text-decoration-none small opacity-75" href="#">Contact Us</a>
+                        <a class="text-secondary text-decoration-none small opacity-75" href="#">About</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Floating Action Button -->
+    <button class="fab">
+        <span class="material-symbols-outlined">add</span>
+    </button>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

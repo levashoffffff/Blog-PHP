@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css">
+    <!--<style>
+        :root {
+            --primary-color: #0d6efd;
+            --surface-bg: #f7f9ff;
+            --on-surface: #181c20;
+            --on-surface-variant: #424655;
+            --outline-variant: #c2c6d8;
+            --surface-container-low: #f1f4f9;
+            --surface-container-high: #e5e8ee;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface-bg);
+            color: var(--on-surface);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        /* Header / TopAppBar */
+        header.top-app-bar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1050;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            color: #181c20;
+            text-decoration: none;
+        }
+
+        .nav-link-custom {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--on-surface-variant);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-link-custom:hover {
+            color: var(--on-surface);
+        }
+
+        .nav-link-custom.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Article Styles */
+        main {
+            padding-top: 6rem;
+            padding-bottom: 5rem;
+        }
+
+        .article-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .article-category {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-color);
+        }
+
+        .article-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .article-title {
+                font-size: 3.75rem;
+            }
+        }
+
+        .author-meta {
+            border-top: 1px solid var(--surface-container-high);
+            border-bottom: 1px solid var(--surface-container-high);
+            padding: 1.5rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .author-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .btn-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--surface-container-low);
+            border: none;
+            color: var(--on-surface);
+            transition: background-color 0.2s;
+        }
+
+        .btn-circle:hover {
+            background-color: var(--surface-container-high);
+        }
+
+        .main-image-figure img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .prose-lead {
+            font-size: 1.25rem;
+            font-weight: 300;
+            color: var(--on-surface);
+            margin-bottom: 2rem;
+        }
+
+        blockquote {
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1.5rem;
+            margin: 2.5rem 0;
+            font-size: 1.5rem;
+            font-style: italic;
+            color: var(--on-surface);
+        }
+
+        .article-body h2 {
+            font-size: 1.875rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .article-body p {
+            margin-bottom: 1.5rem;
+            color: var(--on-surface-variant);
+        }
+
+        /* Post Actions & Nav */
+        .btn-like {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50px;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            border: none;
+            box-shadow: 0 4px 6px -1px rgba(13, 110, 253, 0.2);
+            transition: transform 0.2s;
+        }
+
+        .btn-like:active {
+            transform: scale(0.95);
+        }
+
+        .nav-card {
+            background-color: var(--surface-container-low);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            transition: background-color 0.2s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .nav-card:hover {
+            background-color: var(--surface-container-high);
+        }
+
+        .nav-card .nav-label {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-card .nav-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--on-surface);
+            transition: color 0.2s;
+        }
+
+        .nav-card:hover .nav-title {
+            color: var(--primary-color);
+        }
+
+        /* Comments */
+        .comment-form {
+            background-color: var(--surface-container-low);
+            border-radius: 1.25rem;
+            padding: 1.5rem;
+        }
+
+        .comment-form textarea {
+            background-color: white;
+            border: none;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            width: 100%;
+            resize: none;
+        }
+
+        .comment-form textarea:focus {
+            outline: 2px solid rgba(13, 110, 253, 0.1);
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .comment-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .comment-time {
+            font-size: 0.75rem;
+            color: var(--on-surface-variant);
+            margin-left: 0.75rem;
+        }
+
+        .comment-text {
+            color: var(--on-surface-variant);
+            font-size: 0.95rem;
+            margin-top: 0.25rem;
+        }
+
+        .comment-actions {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: var(--on-surface-variant);
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .comment-actions button {
+            background: none;
+            border: none;
+            padding: 0;
+            color: inherit;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .comment-actions button:hover {
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--surface-container-high);
+            background-color: white;
+            padding: 3rem 0;
+            margin-top: 5rem;
+        }
+
+        .footer-text {
+            font-size: 0.75rem;
+            color: #6c757d;
+        }
+
+        .footer-link {
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-link:hover {
+            color: var(--on-surface);
+        }
+
+        /* Mobile Bottom Nav */
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--outline-variant);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.75rem 0;
+            z-index: 1050;
+        }
+
+        .mobile-nav-btn {
+            border: none;
+            background: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: #94a3b8;
+            text-decoration: none;
+        }
+
+        .mobile-nav-btn.active {
+            color: var(--primary-color);
+        }
+
+        .mobile-nav-btn .nav-icon {
+            font-size: 1.5rem;
+        }
+
+        .mobile-nav-btn .nav-text {
+            font-size: 0.65rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-top: 0.25rem;
+        }
+    </style>-->
+</head>
+
+<body>
+    <!-- TopAppBar Component -->
+    <header class="top-app-bar fixed-top">
+        <div class="container-xl">
+            <div class="d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="icon-btn d-md-none" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
+                        aria-label="Toggle navigation">
+                        <span class="material-symbols-outlined">menu</span>
+                    </button>
+                    <a class="brand-logo" href="index.html">The Curator</a>
+                </div>
+                <nav class="d-none d-md-flex align-items-center gap-4">
+                    <a class="nav-link-custom " href="index.html">Home</a>
+                    <a class="nav-link-custom active" href="articles.html">Articles</a>
+                    <a class="nav-link-custom " href="profile.html">Profile</a>
+                    <a class="nav-link-custom " href="admin/index.html">Admin</a>
+                </nav>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="icon-btn">
+                        <span class="material-symbols-outlined">search</span>
+                    </button>
+                    <a class="btn btn-dark" href="login.html">Login</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- Offcanvas Navbar -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasNavbar"
+        aria-labelledby="offcanvasNavbarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="offcanvasNavbarLabel">The Curator</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item">
+                    <a class="nav-link " aria-current="page" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="articles.html">Articles</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="profile.html">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="admin/index.html">Admin</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="login.html">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <main>
+        <article class="article-container">
+            <header>
+                <nav class="mb-4 d-flex align-items-center gap-2">
+                    <span class="article-category">Architecture</span>
+                    <span
+                        style="width: 4px; height: 4px; background: var(--outline-variant); border-radius: 50%;"></span>
+                    <span class="article-category text-muted">12 Min Read</span>
+                </nav>
+                <h1 class="article-title">The Silent Dialogue: Modernism &amp; Natural Light</h1>
+                <div class="author-meta d-flex align-items-center">
+                    <img alt="Julian Thorne" class="author-img"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7T8v_jHXz1E67OJL0jvTYAU0j7t2tZhBsUHdRyZv4_SKhwbQwt55lDwBb5VjgL2RKVW2eLyYWubcN0X7L-sw-_pPGTv6nTdYSCYY57XOJlPZZcSdwIcZyr6ZhRwROhFpIMx6KfGnhv9pkzUWR_etecCadv-cHviIqjA48eioXNGy8hlgPWaZCyi7MKEJXB-NOX6nx7XV-uYZ--aODWJJEQnQBfEXornCbna4iICIi6cGI_0Rk3-Juxbh5pxf6rV3vg6VUn977aNu9" />
+                    <div class="ms-3">
+                        <div class="fw-bold">Julian Thorne</div>
+                        <div class="text-muted small">Editorial Director • Oct 24, 2024</div>
+                    </div>
+                    <div class="ms-auto d-flex gap-2">
+                        <button class="btn-circle"><span class="material-symbols-outlined fs-5">share</span></button>
+                        <button class="btn-circle"><span class="material-symbols-outlined fs-5">bookmark</span></button>
+                    </div>
+                </div>
+            </header>
+            <figure class="main-image-figure mb-5">
+                <img alt="Modern architectural glass building"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKo7JAQIMwwJEtcxsL59GEbSOL8JSX2fKSSUjajL0pg4JKFAvnaEzPC-5muAtqMMsmd7VOiNti-yW-TxZ3KQy4fL5ouviHUWy6a9HI9tkxHQAT1KVpBoZEUtom-zcz3i4rxw_Vl7qjUr1m2YWRYv0O75HSS5UjszgfDIM7bMWDaMsCuso4Yx7cVYNqTROS3d5YowzgUTi7sEJV0Yyn3ty0UQbBMR0JoZKDKsJf927TcNXeU3DGiVPhWsDGiDj-uIxJtefBTj_OzKOP" />
+                <figcaption class="mt-3 text-center small text-muted fst-italic">
+                    The interplay of glass and steel in the 21st century urban landscape.
+                </figcaption>
+            </figure>
+            <section class="article-body">
+                <p class="prose-lead">
+                    Architecture is often described as the frozen music of a culture. But in the contemporary era, it is
+                    more akin to a silent dialogue between the built environment and the shifting patterns of natural
+                    light.
+                </p>
+                <h2>The Materiality of Transparency</h2>
+                <p>
+                    In the mid-twentieth century, architects like Mies van der Rohe pioneered the use of glass as a
+                    primary structural element. Today, we see this evolution reaching its zenith not through mere
+                    transparency, but through controlled diffusion. The way light enters a space dictates its emotional
+                    resonance.
+                </p>
+                <blockquote class="font-serif">
+                    "To provide meaningful architecture is not to parody history, but to articulate it through the lens
+                    of modern necessity."
+                </blockquote>
+                <h2>Volume as Experience</h2>
+                <p>
+                    Space is not merely a container; it is a catalyst for human interaction. When we design for
+                    architectural volume, we are designing for the gaps between the physical walls. It is in these
+                    gaps—the 'negative space'—where life actually unfolds.
+                </p>
+                <ul class="mb-5">
+                    <li class="mb-2">Dynamic lighting systems that sync with circadian rhythms.</li>
+                    <li class="mb-2">Sustainably sourced concrete composites for thermal mass.</li>
+                    <li class="mb-2">Integrated vertical gardens that blur the line between interior and exterior.</li>
+                </ul>
+            </section>
+            <div class="mt-5 pt-4 d-flex align-items-center justify-content-between border-top">
+                <div class="d-flex align-items-center gap-4">
+                    <button class="btn-like d-flex align-items-center gap-2">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">favorite</span>
+                        <span>1.2k Likes</span>
+                    </button>
+                    <button class="btn p-0 border-0 text-muted d-flex align-items-center gap-2 shadow-none">
+                        <span class="material-symbols-outlined">mode_comment</span>
+                        <span class="fw-bold">48 Comments</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Navigation -->
+            <div class="row g-3 mt-5">
+                <div class="col-12 col-md-6">
+                    <a class="nav-card" href="#">
+                        <span class="nav-label d-flex align-items-center gap-1">
+                            <span class="material-symbols-outlined" style="font-size: 0.9rem;">arrow_back</span>
+                            Previous Article
+                        </span>
+                        <span class="nav-title">The Ethics of Urban Expansion</span>
+                    </a>
+                </div>
+                <div class="col-12 col-md-6">
+                    <a class="nav-card text-end" href="#">
+                        <span class="nav-label d-flex align-items-center justify-content-end gap-1">
+                            Next Article
+                            <span class="material-symbols-outlined" style="font-size: 0.9rem;">arrow_forward</span>
+                        </span>
+                        <span class="nav-title">Minimalism in the Digital Age</span>
+                    </a>
+                </div>
+            </div>
+            <!-- Discussions -->
+            <section class="mt-5 pt-5">
+                <h3 class="fw-black mb-4">Discussions</h3>
+                <div class="comment-form mb-5">
+                    <div class="d-flex gap-3">
+                        <img alt="You" class="comment-avatar"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA06l1BWUQR3Zfcli9Hbzs_hiRFIEl8V6g6Ay9_uldaAeFg_SC8mjm7Ix1hHzORgP2-QZieOj0SbL6XxNz_l3s7og0e6g93CTPyBtU0lWoC5J0mVZxWgmJTN6m8zZP5xV92ZHKg-ZYDfTGN0a_mEYHVeuc04Vj-_ElN-K0xbGZQuPpK0rBPEjq3qmA6yh1f5Kwutz3HRBP_7SCOKEDCZygX81BioOzwCdAaZf7pXKHqcXQSnyiW4MLNuAidGO9CODy0QmFogVXHgFuk" />
+                        <div class="flex-grow-1">
+                            <textarea placeholder="Join the dialogue..." rows="3"></textarea>
+                            <div class="mt-3 text-end">
+                                <button class="btn btn-dark rounded-pill px-4 fw-bold">Post Comment</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="comment-list">
+                    <div class="comment-item">
+                        <img alt="Sarah J." class="comment-avatar"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuYV7FmuLP5FrRY2jYYMlwzLZ6q6Uag2Lr3urVuOkdwQjJ7bgvYw4CHQMq8OaID8_7079fvg0-5LAGEuv_h9hcN8sUO0cPTLckw7mgtpeU6pvuEkViJWmVKVlK02K8M5hEkOB9MTETyXoYdY_I2nIKYucdFS6ByB5CDrMVqRNKq8ZNJxfknjSeXXcO8ys_Aq2OvnnuXAI_DDfTlKiyo0IfrxM58oiSXqOVT4riH-EU3GryZu7DcOC6TrLG0Qlo3D-xMRae7FtsLVRQ" />
+                        <div>
+                            <div class="d-flex align-items-center">
+                                <span class="comment-author">Sarah Jenkins</span>
+                                <span class="comment-time">2 hours ago</span>
+                            </div>
+                            <p class="comment-text">This piece perfectly captures the tension between classical forms
+                                and modern utility. I'd love to see more on how these materials affect urban heat
+                                islands.</p>
+                            <div class="comment-actions">
+                                <button>Reply</button>
+                                <button class="d-flex align-items-center gap-1">
+                                    <span class="material-symbols-outlined" style="font-size: 0.9rem;">thumb_up</span>
+                                    12
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="comment-item">
+                        <img alt="Marcus L." class="comment-avatar"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT_iz_Axd348bdpThLNd594pDbeMvBbuUnRzHz7FDTldLnBKpaB4hA2NhTZsP-3h50FCAncW5HZhT8JwMiLVtffjUdSpfqgezw8vyUIGtyy8bmF9yOwT-h5po8zeKhSCC-A0Xg_SM3RGdH0kz50cHzPSBphLdt7kCZO4VaA57v0UBh11u57-wZItYJ-cSCHNLW8hazeaiRkQAkh6bYsQJLJfbiqRh0_pi6iMyEEqhJoLT_OvCzPS1I8p5UBOU8xi3O0bxBMxOTW7az" />
+                        <div>
+                            <div class="d-flex align-items-center">
+                                <span class="comment-author">Marcus Laurent</span>
+                                <span class="comment-time">5 hours ago</span>
+                            </div>
+                            <p class="comment-text">The quote by Julian is striking. Transparency isn't just about
+                                looking through, it's about what it reveals inside.</p>
+                            <div class="comment-actions">
+                                <button>Reply</button>
+                                <button class="d-flex align-items-center gap-1">
+                                    <span class="material-symbols-outlined" style="font-size: 0.9rem;">thumb_up</span> 4
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </article>
+    </main>
+    <!-- Footer - Ref: {{DATA:COMPONENTS:COMPONENTS_3}} -->
+    <footer>
+        <div class="container-xxl px-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
+                <p class="footer-text mb-0">© 2024 The Digital Curator. Built for Architectural Volume.</p>
+                <div class="d-flex flex-wrap justify-content-center">
+                    <a class="footer-link" href="#">Privacy Policy</a>
+                    <a class="footer-link" href="#">Terms of Service</a>
+                    <a class="footer-link" href="#">Contact Us</a>
+                    <a class="footer-link" href="#">About</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

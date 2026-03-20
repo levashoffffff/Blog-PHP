@@ -1,0 +1,256 @@
+/* Shared Style CSS (Custom CSS for Layout and Components) */
+:root {
+    --primary-blue: #0057cd;
+    --sidebar-bg: #f8f9fa;
+    --surface-bg: #f7f9ff;
+    --text-on-surface: #181c20;
+    --text-muted: #5b646b;
+    --sidebar-width: 260px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--surface-bg);
+    color: var(--text-on-surface);
+    min-height: 100vh;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+}
+
+/* Navigation Drawer */
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background-color: var(--sidebar-bg);
+    border-right: 1px solid #dee2e6;
+    z-index: 1050;
+    padding-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-header {
+    padding: 0 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.profile-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    background-color: #e0e3e8;
+    margin-bottom: 0.75rem;
+}
+
+.sidebar-brand {
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--primary-blue);
+    margin: 0;
+}
+
+.sidebar-subtitle {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.nav-drawer .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 1rem;
+    margin: 0.125rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: all 0.15s ease-in-out;
+}
+
+.nav-drawer .nav-link:hover {
+    background-color: #e9ecef;
+    color: var(--text-on-surface);
+}
+
+.nav-drawer .nav-link.active {
+    background-color: #e7f1ff;
+    color: var(--primary-blue);
+}
+
+.sidebar-divider {
+    margin: 1rem 0;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Top App Bar */
+.top-app-bar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: var(--sidebar-width);
+    z-index: 1040;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid #f1f3f5;
+    padding: 0.75rem 1.5rem;
+}
+
+.top-app-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: -0.025em;
+    color: #181c20;
+    text-decoration: none;
+}
+
+/* Main Content */
+main {
+    margin-left: var(--sidebar-width);
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.stat-card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s;
+    padding: 1.5rem;
+    background: white;
+}
+
+.stat-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.badge-stat {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.25rem 0.5rem;
+    border-radius: 50rem;
+}
+
+/* Table Styling */
+.card-table-wrapper {
+    background: white;
+    border-radius: 1rem;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.table thead th {
+    background-color: #f8f9fa;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 700;
+    color: #6c757d;
+    border: none;
+    padding: 1rem 1.5rem;
+}
+
+.table td {
+    vertical-align: middle;
+    padding: 1rem 1.5rem;
+    border-color: #f1f3f5;
+}
+
+.article-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    margin-right: 1rem;
+}
+
+/* Footer */
+.footer {
+    margin-left: var(--sidebar-width);
+    background: white;
+    border-top: 1px solid #f1f3f5;
+    padding: 3rem 0;
+}
+
+/* Floating Action Button */
+.fab {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--primary-blue);
+    color: white;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1060;
+    transition: transform 0.2s;
+}
+
+.fab:hover {
+    transform: scale(1.05);
+    background-color: #004bb1;
+}
+
+/* Utility widgets */
+.widget-box {
+    background: #f1f4f9;
+    border-radius: 1rem;
+    padding: 1.5rem;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+@media (max-width: 991.98px) {
+    .sidebar {
+        transform: translateX(-100%);
+    }
+
+    .top-app-bar,
+    main,
+    .footer {
+        margin-left: 0;
+    }
+}

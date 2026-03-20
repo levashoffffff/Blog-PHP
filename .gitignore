@@ -1,0 +1,24 @@
+# Composer
+/vendor/
+/composer.lock
+
+# Environment
+/.env
+.env.*
+!.env.example # Keep .env.example if you have one
+
+# IDEs and OS
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
