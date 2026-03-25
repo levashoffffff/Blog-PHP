@@ -12,6 +12,15 @@ CREATE TABLE `user` (`id` int(20) unsigned NOT NULL AUTO_INCREMENT,
                      PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
 
+ALTER TABLE user add isAdmin tinyint default 0;
+UPDATE user SET isAdmin = 1 WHERE id = 1;
+ALTER TABLE user add avatar varchar(255) DEFAULT NULL;
+
+
+
+
+
+
 CREATE TABLE `article` (`id` int(20) unsigned NOT NULL AUTO_INCREMENT,
                      `userId` int(20) unsigned NOT NULL,
                      `title` varchar(255) NOT NULL,
@@ -20,10 +29,6 @@ CREATE TABLE `article` (`id` int(20) unsigned NOT NULL AUTO_INCREMENT,
                      `createdAt` DATETIME DEFAULT NULL,
                      PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8;
-
-ALTER TABLE user add isAdmin tinyint default 0;
-
-UPDATE user SET isAdmin = 1 WHERE id = 4;
 
 CREATE TABLE `comment` (`id` int(20) unsigned NOT NULL AUTO_INCREMENT,
                      `userId` int(20) unsigned DEFAULT NULL,

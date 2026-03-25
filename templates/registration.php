@@ -18,27 +18,30 @@
                     <h1 class="h3 fw-bold mb-1">Добро пожаловать</h1>
                     <p class="text-muted small">Введите данные в поля ввода</p>
                 </div>
-                <form action="login.php" method="POST">
+                <form action="" method="POST">
                     <div class="mb-4">
                         <label class="form-label-custom px-1" for="email">Почта</label>
                         <input class="form-control-custom" id="email" name="email" placeholder="Введите почту" required="" type="email" />
+                        <span id="emailError" class="text-danger small" style="display: none;">Некорректный формат email.</span>
                     </div>
                     <div class="mb-4">
                         <div class="d-flex justify-content-between">
                             <label class="form-label-custom px-1" for="password">Пароль</label>
                         </div>
                         <input class="form-control-custom" id="password" name="password" placeholder="••••••••" required="" type="password" />
+                        <span id="passwordLengthError" class="text-danger small" style="display: none;">Пароль должен быть не менее 6 символов.</span>
                     </div>
                     <div class="mb-4">
                         <div class="d-flex justify-content-between">
                             <label class="form-label-custom px-1" for="password">Повторите пароль</label>
                             <a class="form-label-custom text-primary text-decoration-none" href="#">Забыли пароль?</a>
                         </div>
-                        <input class="form-control-custom" id="password1" name="passwordRepeat" placeholder="••••••••" required="" type="password" />
+                        <input class="form-control-custom" id="passwordRepeat" name="passwordRepeat" placeholder="••••••••" required="" type="password" />
+                        <span id="passwordMismatchError" class="text-danger small" style="display: none;">Пароли не совпадают</span>
                     </div>
                     <div class="pt-2">
                         <button class="btn-primary-custom d-flex align-items-center justify-content-center gap-2"
-                            type="submit">
+                            type="submit" id="registration">
                             <span>Регистрация</span>
                             <span class="material-symbols-outlined fs-5">arrow_forward</span>
                         </button>
@@ -47,3 +50,67 @@
             </div>
         </div>
     </main>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const emailInput = document.getElementById('email');
+            const passwordInput = document.getElementById('password');
+            const passwordRepeatInput = document.getElementById('passwordRepeat');
+            const passwordMismatchError = document.getElementById('passwordMismatchError');
+            const emailError = document.getElementById('emailError');
+            const passwordLengthError = document.getElementById('passwordLengthError'); // New: Get password length error span
+            const registrationBtn = document.getElementById('registration');
+
+            // Initially disable the button
+            registrationBtn.disabled = true;
+
+            function validateEmail(email) {
+                const re = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+                return re.test(String(email).toLowerCase());
+            }
+
+            function checkFormValidity() {
+                const isEmailValid = validateEmail(emailInput.value);
+                const isPasswordValidLength = passwordInput.value.length >= 6;
+                const doPasswordsMatch = passwordInput.value === passwordRepeatInput.value;
+                const isPasswordRepeatNotEmpty = passwordRepeatInput.value !== '';
+                const isEmailNotEmpty = emailInput.value !== '';
+                const isPasswordNotEmpty = passwordInput.value !== '';
+
+                // Show/hide email error
+                if (isEmailNotEmpty && !isEmailValid) {
+                    emailError.style.display = 'block';
+                } else {
+                    emailError.style.display = 'none';
+                }
+
+                // Show/hide password length error
+                if (isPasswordNotEmpty && !isPasswordValidLength) {
+                    passwordLengthError.style.display = 'block';
+                } else {
+                    passwordLengthError.style.display = 'none';
+                }
+
+                // Show/hide password mismatch error
+                if (passwordRepeatInput.value !== '' && !doPasswordsMatch) {
+                    passwordMismatchError.style.display = 'block';
+                } else {
+                    passwordMismatchError.style.display = 'none';
+                }
+
+                // Enable/disable registration button
+                if (isEmailValid && isPasswordValidLength && isPasswordRepeatNotEmpty && doPasswordsMatch) {
+                    registrationBtn.disabled = false;
+                } else {
+                    registrationBtn.disabled = true;
+                }
+            }
+
+            // Add event listeners to all relevant input fields
+            emailInput.addEventListener('input', checkFormValidity);
+            passwordInput.addEventListener('input', checkFormValidity);
+            passwordRepeatInput.addEventListener('input', checkFormValidity);
+
+            // Initial check on page load
+            checkFormValidity();
+        });
+    </script>

@@ -1,5 +1,4 @@
 <?php
-
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -8,6 +7,8 @@ session_start();
 require_once 'config/config.php';
 //Маршруты
 require_once 'config/routes.php';
+//Вспомогательные функции
+require_once 'functions/helpers.php';
 
 //Подключение к БД через PDO
 $dsn = "mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8";

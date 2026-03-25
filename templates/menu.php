@@ -9,22 +9,37 @@
                         aria-label="Toggle navigation">
                         <span class="material-symbols-outlined">menu</span>
                     </button>
-                    <a class="brand-logo" href="index.html">The Curator</a>
+                    <a class="brand-logo" href="/">The Curator</a>
                 </div>
-                <nav class="d-none d-md-flex align-items-center gap-4">
-                    <a class="nav-link-custom " href="index.html">Home</a>
-                    <a class="nav-link-custom " href="articles.html">Articles</a>
-                    <a class="nav-link-custom " href="profile.html">Profile</a>
-                    <a class="nav-link-custom " href="admin/index.html">Admin</a>
-                </nav>
-                <div class="d-flex align-items-center gap-3">
-                    <button class="icon-btn">
-                        <span class="material-symbols-outlined">search</span>
-                    </button>
-                    <a class="btn btn-dark" href="/?act=registration">Регистрация</a>
-                    <a class="btn btn-dark" href="login.html">Вход</a>
-                    <a class="btn btn-dark" href="login.html">Выход</a>
-                </div>
+
+                <?php if($_SESSION['userId']): ?>
+                    <nav class="d-none d-md-flex align-items-center gap-4">
+                        <a class="nav-link-custom " href="profile.html">Главная</a>
+                        <a class="nav-link-custom " href="profile.html">Статьи</a>
+                        <a class="nav-link-custom " href="profile.html">Контакты</a>
+                        <a class="nav-link-custom " href="/?act=profile">Профиль</a>
+                    </nav>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="icon-btn">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <a class="btn btn-dark" href="/?act=logout">Выход</a>
+                    </div>
+                <?php else: ?>
+                    <nav class="d-none d-md-flex align-items-center gap-4">
+                        <a class="nav-link-custom " href="profile.html">Главная</a>
+                        <a class="nav-link-custom " href="profile.html">Статьи</a>
+                        <a class="nav-link-custom " href="profile.html">Контакты</a>
+                    </nav>
+                    <div class="d-flex align-items-center gap-3">
+                        <button class="icon-btn">
+                            <span class="material-symbols-outlined">search</span>
+                        </button>
+                        <a class="btn btn-dark" href="/?act=registration">Регистрация</a>
+                        <a class="btn btn-dark" href="/?act=login">Вход</a>
+                    </div>
+                <?php endif; ?>
+                
             </div>
         </div>
     </header>
