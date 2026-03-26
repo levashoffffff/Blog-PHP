@@ -26,28 +26,28 @@
                                 <label for="exampleInputEmail1" class="form-label form-label-custom mb-0">Имя</label>
                                 <span class="material-symbols-outlined edit-icon" data-target="exampleInputEmail1">edit</span>
                             </div>
-                            <input type="text" value="<?=$user['name']?>" class="form-control form-control-custom" id="exampleInputEmail1" aria-describedby="emailHelp" name="name" disabled>
+                            <input type="text" value="<?=htmlspecialchars($user['name'] ?? '')?>" class="form-control form-control-custom" id="exampleInputEmail1" aria-describedby="emailHelp" name="name" disabled>
                         </div>
                         <div class="mb-3">
                             <div class="text-start d-flex justify-content-between align-items-center">
                                 <label for="exampleInputEmail2" class="form-label form-label-custom mb-0">Фамилия</label>
                                 <span class="material-symbols-outlined edit-icon" data-target="exampleInputEmail2">edit</span>
                             </div>
-                            <input type="text" value="<?=$user['surname']?>" class="form-control form-control-custom" id="exampleInputEmail2" aria-describedby="emailHelp" name="surname" disabled>
+                            <input type="text" value="<?=htmlspecialchars($user['surname'] ?? '')?>" class="form-control form-control-custom" id="exampleInputEmail2" aria-describedby="emailHelp" name="surname" disabled>
                         </div>
                         <div class="mb-3">
                             <div class="text-start d-flex justify-content-between align-items-center">
                                 <label for="exampleInputEmail3" class="form-label form-label-custom mb-0">Номер телефона</label>
                                 <span class="material-symbols-outlined edit-icon" data-target="exampleInputEmail3">edit</span>
                             </div>
-                            <input type="text" value="<?=$user['phone']?>" class="form-control form-control-custom" id="exampleInputEmail3" aria-describedby="emailHelp" name="phone" disabled>
+                            <input type="text" value="<?=htmlspecialchars($user['phone'] ?? '')?>" class="form-control form-control-custom" id="exampleInputEmail3" aria-describedby="emailHelp" name="phone" disabled>
                         </div>
                         <div class="mb-3">
                             <div class="text-start d-flex justify-content-between align-items-center">
                                 <label for="exampleInputEmail3" class="form-label form-label-custom mb-0">О себе</label>
                                 <span class="material-symbols-outlined edit-icon" data-target="exampleInputEmail4">edit</span>
                             </div>
-                            <textarea name="about" id="exampleInputEmail4" class="form-control form-control-custom custom-scrollbar" aria-label="With textarea" disabled><?=$user['about']?></textarea>
+                            <textarea name="about" id="exampleInputEmail4" class="form-control form-control-custom custom-scrollbar" aria-label="With textarea" disabled><?=htmlspecialchars($user['about'] ?? '')?></textarea>
                         </div>
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary-custom d-flex align-items-center justify-content-center gap-2" id="save-profile-btn" disabled>

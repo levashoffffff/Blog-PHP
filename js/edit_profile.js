@@ -63,4 +63,15 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     });
+
+    if (saveButton && profileForm) {
+        saveButton.addEventListener('click', function() {
+            // Enable all form fields right before submission
+            const formInputs = profileForm.querySelectorAll('input, textarea');
+            formInputs.forEach(input => {
+                input.removeAttribute('disabled');
+            });
+            // The form will now submit normally with all fields enabled
+        });
+    }
 });

@@ -658,11 +658,13 @@ blockquote {
 }
 
 .profile-avatar-label::after {
-    content: '\e3c9'; /* Material Symbols "edit" icon */
+    content: '\e3c9';
+    /* Material Symbols "edit" icon */
     font-family: 'Material Symbols Outlined';
     font-weight: normal;
     font-style: normal;
-    font-size: 2rem; /* Adjust size as needed */
+    font-size: 2rem;
+    /* Adjust size as needed */
     line-height: 1;
     letter-spacing: normal;
     text-transform: none;
@@ -1016,25 +1018,84 @@ footer,
    ============================================ */
 
 .custom-scrollbar::-webkit-scrollbar {
-    width: 6px; /* width of the scrollbar */
+    width: 6px;
+    /* width of the scrollbar */
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-    background: var(--surface-container-low); /* color of the tracking area */
+    background: var(--surface-container-low);
+    /* color of the tracking area */
     border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-    background-color: var(--outline-color); /* color of the scroll thumb */
-    border-radius: 10px; /* roundness of the scroll thumb */
-    border: 1px solid var(--surface-container-low); /* creates a border around the thumb */
+    background-color: var(--outline-color);
+    /* color of the scroll thumb */
+    border-radius: 10px;
+    /* roundness of the scroll thumb */
+    border: 1px solid var(--surface-container-low);
+    /* creates a border around the thumb */
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: var(--outline); /* color of the scroll thumb on hover */
+    background-color: var(--outline);
+    /* color of the scroll thumb on hover */
 }
 
 /* Specific style for the "About me" textarea */
 #exampleInputEmail4 {
-    min-height: 150px; /* Increased height for the textarea */
+    min-height: 150px;
+    /* Increased height for the textarea */
+}
+
+/* Дополнительные стили для страницы добавления статьи */
+.form-container {
+    background: var(--surface-container-lowest);
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    max-width: 800px;
+    margin: 2rem auto;
+}
+
+.file-upload-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    width: 100%;
+    border: 2px dashed var(--outline-color);
+    border-radius: 0.5rem;
+    padding: 2rem;
+    text-align: center;
+    color: var(--on-surface-variant);
+    transition: border-color 0.2s;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--primary-color);
+}
+
+.file-upload-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    cursor: pointer;
+    height: 100%;
+    width: 100%;
+}
+
+.fab-mobile {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }

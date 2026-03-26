@@ -9,13 +9,13 @@
                         aria-label="Toggle navigation">
                         <span class="material-symbols-outlined">menu</span>
                     </button>
-                    <a class="brand-logo" href="/">The Curator</a>
+                    <a class="brand-logo" href="/">Politics Blog</a>
                 </div>
 
                 <?php if($_SESSION['userId']): ?>
                     <nav class="d-none d-md-flex align-items-center gap-4">
-                        <a class="nav-link-custom " href="profile.html">Главная</a>
-                        <a class="nav-link-custom " href="profile.html">Статьи</a>
+                        <a class="nav-link-custom " href="/">Главная</a>
+                        <a class="nav-link-custom " href="/?act=articles">Статьи</a>
                         <a class="nav-link-custom " href="profile.html">Контакты</a>
                         <a class="nav-link-custom " href="/?act=profile">Профиль</a>
                     </nav>
@@ -27,8 +27,8 @@
                     </div>
                 <?php else: ?>
                     <nav class="d-none d-md-flex align-items-center gap-4">
-                        <a class="nav-link-custom " href="profile.html">Главная</a>
-                        <a class="nav-link-custom " href="profile.html">Статьи</a>
+                        <a class="nav-link-custom " href="/">Главная</a>
+                        <a class="nav-link-custom " href="/?act=articles">Статьи</a>
                         <a class="nav-link-custom " href="profile.html">Контакты</a>
                     </nav>
                     <div class="d-flex align-items-center gap-3">
