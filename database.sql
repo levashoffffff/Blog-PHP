@@ -16,6 +16,26 @@ ALTER TABLE user add isAdmin tinyint default 0;
 UPDATE user SET isAdmin = 1 WHERE id = 1;
 ALTER TABLE user add avatar varchar(255) DEFAULT NULL;
 
+CREATE TABLE `articles` (
+    `id` INT(11) UNSIGNED NOT NULL AUTO_INCREMENT,
+    `title` VARCHAR(255) NOT NULL COMMENT 'Заголовок статьи',
+    `slug` VARCHAR(255) NOT NULL COMMENT 'URL-дружественный идентификатор',
+    `category` VARCHAR(50) NOT NULL COMMENT 'Категория статьи',
+    `content` TEXT NOT NULL COMMENT 'Полное содержание статьи',
+    `excerpt` VARCHAR(500) DEFAULT NULL COMMENT 'Краткое описание (анонс)',
+    `image` VARCHAR(255) DEFAULT NULL COMMENT 'Путь к изображению статьи',
+    `author_id` INT(11) UNSIGNED NOT NULL COMMENT 'ID автора (связь с users)',
+    `views` INT(11) UNSIGNED DEFAULT 0 COMMENT 'Количество просмотров',
+    `status` ENUM('draft', 'published', 'archived') DEFAULT 'published' COMMENT 'Статус статьи',
+    `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT 'Дата создания',
+    `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT 'Дата обновления',
+    PRIMARY KEY (`id`),
+    UNIQUE KEY `unique_slug` (`slug`),
+    KEY `idx_category` (`category`),
+    KEY `idx_author` (`author_id`),
+    KEY `idx_status` (`status`),
+    KEY `idx_created_at` (`created_at`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Таблица статей';
 
 
 
